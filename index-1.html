@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WheelWorks | The Evolution of Wheels</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3b82f6;
+      --secondary: #111827;
+      --background: #2d2d2d;
+      --card: #3a3a3a;
+      --text: #ffffff;
+      --gray: #d1d5db;
+      --accent: #60a5fa;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111827, #2563eb);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: #3a3a3a;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      color: white;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray);
+      margin-bottom: 50px;
+      max-width: 750px;
+      margin-inline: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      color: white;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.35);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: var(--accent);
+    }
+
+    .timeline {
+      border-left: 4px solid var(--primary);
+      padding-left: 30px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .timeline-item {
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -41px;
+      top: 5px;
+    }
+
+    .timeline-item h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .image-card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .image-card:hover {
+      transform: scale(1.02);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-caption {
+      padding: 20px;
+    }
+
+    .image-caption h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .interactive-box {
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: white;
+      border-radius: 20px;
+      padding: 50px;
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 15px 35px rgba(37,99,235,0.3);
+    }
+
+    .interactive-box h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .wheel-container {
+      margin: 30px auto;
+      width: 180px;
+      height: 180px;
+    }
+
+    .wheel {
+      width: 180px;
+      height: 180px;
+      border: 14px solid #111827;
+      border-radius: 50%;
+      position: relative;
+      margin: auto;
+      background: radial-gradient(circle, #9ca3af 15%, #374151 16%, #6b7280 40%, #1f2937 100%);
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .wheel::before,
+    .wheel::after {
+      content: "";
+      position: absolute;
+      background: #d1d5db;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .wheel::before {
+      width: 10px;
+      height: 100%;
+    }
+
+    .wheel::after {
+      width: 100%;
+      height: 10px;
+    }
+
+    .spoke {
+      position: absolute;
+      width: 10px;
+      height: 100%;
+      background: #d1d5db;
+      left: 50%;
+      top: 0;
+      transform-origin: center;
+    }
+
+    .spoke1 {
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .spoke2 {
+      transform: translateX(-50%) rotate(-45deg);
+    }
+
+    .hub {
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      background: #f3f4f6;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border: 4px solid #111827;
+    }
+
+    .counter {
+      font-size: 4rem;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    button {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #dbeafe;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 60px;
+    }
+
+    footer p {
+      opacity: 0.85;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .interactive-box {
+        padding: 35px 20px;
+      }
+
+      .wheel-container {
+        width: 140px;
+        height: 140px;
+      }
+
+      .wheel {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>WheelWorks</h1>
+
+    <p>
+      Discover the history, engineering, and innovation behind wheels —
+      one of humanity’s most important inventions.
+    </p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#history">History</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#interactive">Interactive</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <!-- HISTORY -->
+    <section id="history">
+
+      <h2 class="section-title">The History of Wheels</h2>
+
+      <p class="section-subtitle">
+        Wheels changed transportation forever, helping civilizations move goods,
+        travel farther, and build advanced societies.
+      </p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <h3>3500 BCE — The First Wheel</h3>
+
+          <p>
+            The earliest known wheels were developed in Mesopotamia and were
+            first used for pottery before becoming essential for transportation.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Spoked Wheels</h3>
+
+          <p>
+            Spoked wheels were lighter and faster than solid wooden wheels,
+            making them useful for chariots and early vehicles.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Modern Engineering</h3>
+
+          <p>
+            Today’s wheels use aluminum alloys, carbon fiber, and advanced tire
+            technology to maximize efficiency and performance.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TYPES -->
+    <section id="types">
+
+      <h2 class="section-title">Different Types of Wheels</h2>
+
+      <p class="section-subtitle">
+        Wheels are designed differently depending on their use,
+        from racing cars to aircraft landing gear.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Car Wheels</h3>
+
+          <p>
+            Car wheels are engineered for grip, balance, braking performance,
+            and fuel efficiency.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Aircraft Wheels</h3>
+
+          <p>
+            Aircraft landing gear wheels are designed to handle massive loads
+            and extreme impact during takeoff and landing.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Bicycle Wheels</h3>
+
+          <p>
+            Bicycle wheels focus on being lightweight and aerodynamic,
+            improving speed and rider control.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section id="technology">
+
+      <h2 class="section-title">Wheel Technology</h2>
+
+      <p class="section-subtitle">
+        Modern wheel innovation combines engineering, aerodynamics,
+        and advanced manufacturing techniques.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Smart Sensors</h3>
+
+          <p>
+            Modern vehicles use wheel sensors to monitor tire pressure,
+            traction, and temperature in real time.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Carbon Fiber Wheels</h3>
+
+          <p>
+            High-performance sports cars and racing bicycles use carbon fiber
+            wheels because they are both strong and lightweight.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Electric Vehicle Design</h3>
+
+          <p>
+            Electric vehicles use aerodynamic wheel designs to improve range
+            and reduce drag.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- IMAGE GALLERY -->
+    <section id="gallery">
+
+      <h2 class="section-title">Wheel Gallery</h2>
+
+      <p class="section-subtitle">
+        Make sure your image files are inside the same folder as this HTML file.
+        If the images still do not appear, rename them to:
+        wheel-diagram.jpg and aircraft-wheel.jpg
+      </p>
+
+      <div class="image-gallery">
+
+        <div class="image-card">
+
+          <img src="wheel-diagram.jpg" alt="Car wheel diagram">
+
+          <div class="image-caption">
+            <h3>Wheel Anatomy</h3>
+
+            <p>
+              This diagram shows the important parts of a modern alloy wheel,
+              including spokes, lug holes, the rim, and valve stem.
+            </p>
+          </div>
+        </div>
+
+        <div class="image-card">
+
+          <img src="aircraft-wheel.jpg" alt="Aircraft landing gear wheels">
+
+          <div class="image-caption">
+            <h3>Aircraft Landing Gear</h3>
+
+            <p>
+              Aircraft wheels are built for durability and stability,
+              supporting extremely heavy loads during landing.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- INTERACTIVE -->
+    <section id="interactive">
+
+      <div class="interactive-box">
+
+        <h3>Wheel Rotation Counter</h3>
+
+        <p>
+          Click the button below to rotate the wheel.
+        </p>
+
+        <div class="wheel-container">
+          <div class="wheel" id="wheel">
+            <div class="spoke spoke1"></div>
+            <div class="spoke spoke2"></div>
+            <div class="hub"></div>
+          </div>
+        </div>
+
+        <div class="counter" id="counter">0</div>
+
+        <button id="spinButton">Rotate Wheel</button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      © 2026 WheelWorks — The Science & Engineering of Wheels
+    </p>
+  </footer>
+
+  <script>
+    const counterElement = document.getElementById("counter");
+    const spinButton = document.getElementById("spinButton");
+    const wheel = document.getElementById("wheel");
+
+    let rotations = 0;
+    let currentRotation = 0;
+
+    spinButton.addEventListener("click", () => {
+
+      rotations++;
+      currentRotation += 360;
+
+      counterElement.textContent = rotations;
+
+      wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+      spinButton.textContent = "Wheel Rotated!";
+
+      setTimeout(() => {
+        spinButton.textContent = "Rotate Wheel";
+      }, 500);
+
+      counterElement.animate(
+        [
+          { transform: "scale(1)" },
+          { transform: "scale(1.2)" },
+          { transform: "scale(1)" }
+        ],
+        {
+          duration: 300
+        }
+      );
+    });
+  </script>
+
+</body>
+</html>
